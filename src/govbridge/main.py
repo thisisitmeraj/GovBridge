@@ -1,0 +1,50 @@
+from datetime import date as Date
+from datetime import datetime, timedelta, timezone
+from typing import Literal
+
+from fastapi import FastAPI
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from .capabilities import Capability, capabilities
+
+app = FastAPI(title="GovBridge", openapi_url=None)
+
+
+@app.get("/health")
+def health() -> dict[str, str]:
+    return {"status": "ok"}
+
+
+class Journey(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    origin: Literal["Bengaluru"]
+    destination: Literal["Ooty"]
+    date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    travel: Literal["bus", "rail", "both"]
+
+    @field_validator("date")
+    @classmethod
+    def upcoming(cls, value: str) -> str:
+        india = timezone(timedelta(hours=5, minutes=30))
+        if Date.fromisoformat(value) < datetime.now(india).date():
+            raise ValueError("Choose today or later in India")
+        return value
+
+
+class JourneyPlan(Journey):
+    steps: list[Capability]
+    availability: None = None
+    fare: None = None
+    permit_required: None = None
+
+
+@app.post("/api/journeys")
+def plan_journey(request: Journey) -> JourneyPlan:
+    providers = []
+    if request.travel in ("bus", "both"):
+        providers.extend(("ksrtc", "tnstc_setc"))
+    if request.travel in ("rail", "both"):
+        providers.append("irctc")
+    steps = [capabilities(provider, "search_routes") for provider in providers]
+    steps.append(capabilities("tn_epass", "check_requirement"))
+    return JourneyPlan(**request.model_dump(), steps=steps)

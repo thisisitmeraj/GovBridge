@@ -1,0 +1,41 @@
+# Contracts
+
+## M1 local HTTP surface
+
+`GET /health` returns HTTP 200 and JSON `{"status":"ok"}`. It reports process responsiveness only. The browser requests the relative path through Vite. A network failure, error response or unexpected payload must never display a healthy result. No citizen input, credentials or dependencies on provider uptime.
+
+## M2 journey and operation discovery
+
+`POST /api/journeys` accepts exactly `{"origin":"Bengaluru","destination":"Ooty","date":"2030-01-15","travel":"both"}` with a variable ISO calendar date (today or later in India) and travel choice `bus`, `rail` or `both`. Invalid inputs return 422. Success echoes the request and returns ordered `steps`, plus null `fare`, `availability` and `permit_required`. Steps are independent checks. They do not establish a through service, connection or reservation.
+
+The shared [registry](../src/govbridge/capabilities.py) resolves a provider and operation to an immutable capability with mode and nullable URL. Only ASSISTED may carry an exact approved HTTPS destination. Unknown pairs and disabled direct calls resolve to UNAVAILABLE. The browser separately checks provider, operation and destination before offering a link. The local request performs no provider call. Opening a link does not update a report. Reports remain user-entered, unverified and page-local. No personal data or credentials are needed.
+
+## Proposed extensions beyond the assisted slice
+
+These names describe internal operations. They imply no external endpoint or permission. See [integration evidence](INTEGRATIONS.md) and [security gates](SECURITY.md).
+
+Every adapter advertises capabilities per operation, mode, restrictions, evidence date, required scopes and input schema. Reject unsupported operations before dispatch. Validate requests and provider output. Return provider, operation, mode, observation time, expiry if known, provenance, normalized result, warnings and outcome. Distinguish invalid input, denied, unavailable, stale, rate limited, transient failure and uncertain submission. Preserve retry guidance. Missing facts stay unknown.
+
+- **LIVE** requires verified production permission. **SANDBOX** requires official test access. **ASSISTED** returns an allowlisted handoff and awaits evidence. **MOCK** is visibly synthetic and isolated from real transactions. Never downgrade silently or mix simulated inventory into actionable results.
+- Common operations cover discovery, validation, execution, status and reconciliation. Document requests bind consent to issuer, recipient, fields, purpose and expiry. Return minimal references. Permit checks take destination, date, mode, vehicle and exemptions. Return required, exempt or unresolved with effective source, then separately gate any application.
+
+### Transport specialization
+
+KSRTC, TNSTC/SETC and IRCTC implement the same optional operations. Preserve original operator codes and passenger-level states.
+
+| Operation | Required normalized information |
+|---|---|
+| Search routes and schedules | Provider, operating corporation, service ID, mode, class, ordered stops, provider and canonical terminal IDs, state, boarding and arrival times with date and zone |
+| Quote fare | Currency, exact minor units, passenger basis, fees, taxes, total, validity and unknown components |
+| Check availability | Observation time, class, quota, seats if known, available/sold out/RAC/waitlisted/unknown and raw details |
+| Read cancellation policy | Channel, eligibility, partial cancellation support, time bands, origin or boarding reference, penalties, nonrefundable items and source |
+| Prepare and book | Revalidated offer, approved payload reference, stable operation ID, provider transaction and reservation references when issued |
+| Track, cancel, check refund | Independent payment, booking, passenger allocation, cancellation and refund states with evidence and time |
+
+An itinerary contains ordered legs and explicit transfers. Resolve ambiguous terminals with the citizen. Include transfer travel time and minimum buffer across midnight and state boundaries. Reject infeasible links and flag unverified ones. Treat tickets as independent unless linked protection is evidenced. Rank by user constraints, elapsed time, comparable total cost, availability, transfers and cancellation exposure. Show missing fares and assumptions. Refresh before action.
+
+Persist intent, approval scope, operation ID and attempt before a write. Deduplicate callbacks. Reconcile uncertain outcomes using authoritative references or human follow-up. Resume pending checks after restart. Preserve confirmed legs during replanning. Recheck permit and document needs, obtain fresh approval for changed actions and track compensation separately.
+
+### Future application activity view
+
+Emit access-controlled events with workflow, task, actual actor or agent ID, assignment, dependencies, attempt, status, start/end, sanitized failure and outcome reference. Derive elapsed time and concurrency from recorded events. Distinguish human, deterministic and model work. Show pending and interrupted attempts truthfully. Test isolation between citizens, redaction, failure display and restart continuity.

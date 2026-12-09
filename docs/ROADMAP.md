@@ -1,0 +1,19 @@
+# Milestone acceptance
+
+Status lives in [PROJECT_CONTEXT](PROJECT_CONTEXT.md). See [task dependencies](TASK_GRAPH.md). Numbers identify deliverables. Independent work can overlap once inputs stabilize.
+
+| Gate | Evidence required |
+|---|---|
+| M0 Research | Approved amendments incorporated, native concurrency measured, five candidates assessed. Complete. |
+| M1 Foundation | Reproducible setup, local API and client connected, tests, lint, types, build, exclusions, documentation and worker evidence checked. Owner accepted 9 December 2026. |
+| M2 Feasibility and first slice | Record permission and blockers per operation for all five. Test the strongest authorized read path, or document why blocked and demonstrate a clearly assisted handoff. Trace one citizen request through validation, capability selection and visible outcome. No invented inventory. |
+| M3 Five adapters | Each candidate has a contract-tested capability map, unsupported-path tests and honest access mode. Exercise granted operations first. Test both Tamil Nadu operator identities. |
+| M4 Registry and interoperability | Discover all five without provider branches in the executor. Compare all three transport formats. Test interstate, overnight, different terminals, incomplete fares and impossible transfers. |
+| M5 Planning | Validate dependency graphs for direct, connected and document/permit journeys. Record custom versus LangGraph experiment and decision. Reject invalid plans deterministically. |
+| M6 Durable execution | Versioned migration and restart tests preserve approvals and state. Reject revoked consent, changed payloads and unauthorized actions. |
+| M7 Recovery | Inject missed transfers, partial success, duplicate callbacks and uncertain payment. Reconcile or escalate without duplicate writes. Demonstrate a newly approved alternative across modes. |
+| M8 Citizen interface | Demonstrate accessible comparison, provenance, approval, tracking and resume. Verify real application activity assignments, timing, failures and outcomes against stored events. |
+| M9 Security and evaluation | Reproduce four experimental arms, publish measurements and limits, pass security regression gates. |
+| M10 Delivery | Reproduce deployment, backup and restore, demonstration and research report from documented instructions. Identify remaining assisted operations. |
+
+Do not delay the first usable path until every adapter exists. Pull only necessary pieces forward. Approval, authorization and durable reconciliation must precede any consequential operation regardless of milestone number.
