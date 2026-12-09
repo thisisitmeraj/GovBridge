@@ -1,18 +1,36 @@
 # Handoff
 
-M0 and M1 completed. M2 verified and ready for owner acceptance.
+M0, M1 and M2 are recorded as completed.
+M3 implementation and regression verification are complete.
+M3 accepted by owner on 9 December 2026.
 
-Verification:
-- Backend tests: 25/25 passed.
+## Verification
+
+- Backend: 125/125 tests passed.
 - Frontend smoke tests: 2/2 passed.
-- Production build and TypeScript checks passed.
-- Ruff lint and formatting passed.
-- Browser rendering and API connectivity confirmed.
-- Manual journey submission not independently confirmed.
+- Ruff lint, TypeScript and production build passed.
+- Five provider adapters and central registry verified.
+- Existing journey endpoint integrated with adapters.
+- No external transactions or provider API calls performed.
 
-All five providers remain restricted to approved assisted operations.
-No authorized production API or sandbox access established.
+## Limitations
 
-M3 next: implement provider-independent adapter interfaces,
-five provider adapters, capability enforcement and contract tests.
-Development continues manually without Codex subagents.
+- All integrations remain assisted-only.
+- No authorized production or sandbox API access.
+- Interactive browser journey submission not independently verified.
+- Full security audit remains pending.
+- Development performed manually without parallel subagents.
+
+## Next milestone
+
+M4: Registry and cross-platform interoperability.
+
+- Provider-independent transport normalization.
+- Canonical locations and terminals.
+- Compare three transport provider formats.
+- Interstate and overnight journey handling.
+- Missing fare and availability handling.
+- Transfer feasibility validation.
+- Explicitly labelled synthetic test fixtures.
+
+M4 is approved to begin.

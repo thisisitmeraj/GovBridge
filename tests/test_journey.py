@@ -61,3 +61,26 @@ def test_assisted_journey(travel, providers):
         assert step["operation"] in {"search_routes", "check_requirement"}
     assert plan["availability"] is None and plan["fare"] is None
     assert plan["permit_required"] is None
+
+
+def test_journey_uses_adapter_registry(monkeypatch):
+    from govbridge import main
+
+    original = main.execute_operation
+    calls = []
+
+    def tracked_execute(operation):
+        calls.append((operation.provider, operation.operation))
+        return original(operation)
+
+    monkeypatch.setattr(main, "execute_operation", tracked_execute)
+
+    response = request()
+
+    assert response.status_code == 200
+    assert calls == [
+        ("ksrtc", "search_routes"),
+        ("tnstc_setc", "search_routes"),
+        ("irctc", "search_routes"),
+        ("tn_epass", "check_requirement"),
+    ]

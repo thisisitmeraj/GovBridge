@@ -5,7 +5,9 @@ from typing import Literal
 from fastapi import FastAPI
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from .capabilities import Capability, capabilities
+from .adapters.contracts import OperationRequest, Provider
+from .adapters.registry import execute_operation
+from .capabilities import Capability
 
 app = FastAPI(title="GovBridge", openapi_url=None)
 
@@ -17,6 +19,7 @@ def health() -> dict[str, str]:
 
 class Journey(BaseModel):
     model_config = ConfigDict(extra="forbid")
+
     origin: Literal["Bengaluru"]
     destination: Literal["Ooty"]
     date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
@@ -26,8 +29,10 @@ class Journey(BaseModel):
     @classmethod
     def upcoming(cls, value: str) -> str:
         india = timezone(timedelta(hours=5, minutes=30))
+
         if Date.fromisoformat(value) < datetime.now(india).date():
             raise ValueError("Choose today or later in India")
+
         return value
 
 
@@ -40,11 +45,32 @@ class JourneyPlan(Journey):
 
 @app.post("/api/journeys")
 def plan_journey(request: Journey) -> JourneyPlan:
-    providers = []
+    providers: list[Provider] = []
+
     if request.travel in ("bus", "both"):
         providers.extend(("ksrtc", "tnstc_setc"))
+
     if request.travel in ("rail", "both"):
         providers.append("irctc")
-    steps = [capabilities(provider, "search_routes") for provider in providers]
-    steps.append(capabilities("tn_epass", "check_requirement"))
-    return JourneyPlan(**request.model_dump(), steps=steps)
+
+    operations = [
+        OperationRequest(
+            provider=provider,
+            operation="search_routes",
+        )
+        for provider in providers
+    ]
+
+    operations.append(
+        OperationRequest(
+            provider="tn_epass",
+            operation="check_requirement",
+        )
+    )
+
+    results = [execute_operation(operation) for operation in operations]
+
+    return JourneyPlan(
+        **request.model_dump(),
+        steps=[result.capability for result in results],
+    )

@@ -39,3 +39,20 @@ Persist intent, approval scope, operation ID and attempt before a write. Dedupli
 ### Future application activity view
 
 Emit access-controlled events with workflow, task, actual actor or agent ID, assignment, dependencies, attempt, status, start/end, sanitized failure and outcome reference. Derive elapsed time and concurrency from recorded events. Distinguish human, deterministic and model work. Show pending and interrupted attempts truthfully. Test isolation between citizens, redaction, failure display and restart continuity.
+
+## M3 implemented adapter interface
+
+OperationRequest validates provider, operation and optional operator.
+OperationResult includes the request, registry capability, outcome,
+timezone-aware observation timestamp, local provenance and message.
+
+The central adapter registry discovers all five providers and dispatches
+validated operations. Assisted operations return AWAITING_USER.
+Unavailable operations return UNAVAILABLE without a destination.
+
+TNSTC and SETC identities are preserved separately.
+The journey endpoint uses adapter dispatch while retaining its M2
+response schema. No provider network calls are performed.
+
+Full transport normalization, provider payload mapping and transfer
+validation remain M4 work.

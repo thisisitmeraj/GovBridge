@@ -23,8 +23,9 @@ A citizen describes a goal, reviews a plan and can resume after interruptions ac
 | M0 | Done | Research and architecture approved. |
 | M1 | Done | Engineering foundation accepted on 9 December 2026. |
 | M2 | Done | Integration feasibility and first assisted journey workflow implemented and verified, subject to documented limitations. |
-| M3 | Next | Five provider adapters, common interfaces, capability enforcement and contract tests. |
-| M4–M10 | Planned | See [Roadmap](ROADMAP.md) for dependencies and acceptance gates. |
+| M3 | Done | Owner accepted on 9 December 2026. All verification gates passed. |
+| M4 | Next | Registry and cross-platform interoperability. |
+| M5-M10 | Planned | See [Roadmap](ROADMAP.md). |
 
 ## M2 verification evidence
 
@@ -72,3 +73,17 @@ Development currently proceeds manually using PowerShell and VS Code because Cod
 Keep transient blockers and next actions in [Handoff](HANDOFF.md). Record consequential architectural changes in [Decisions](DECISIONS.md).
 
 No milestone may be marked accepted without owner approval.
+## M3 verification evidence
+
+- Backend tests: 125/125 passed.
+- Frontend smoke tests: 2/2 passed.
+- Ruff lint and frontend typecheck/build passed.
+- All five provider adapters implemented and contract-tested.
+- TNSTC and SETC operator identities preserved.
+- Central registry integrated into the journey endpoint.
+- Unsupported operations fail closed.
+- Invalid fields, inconsistent outcomes and capability mismatches rejected.
+- Existing journey API response preserved.
+- Manual implementation without parallel subagents.
+- No authorized live or sandbox API access established.
+- Owner accepted on 9 December 2026.
