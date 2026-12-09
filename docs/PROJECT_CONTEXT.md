@@ -2,24 +2,73 @@
 
 This is the canonical approved baseline. Linked specifications refine it. Record changes here and explain consequential choices in [Decisions](DECISIONS.md).
 
-GovBridge is an agentic AI framework for cross-platform citizen service orchestration. It addresses fragmented government service delivery (SIH260129, Smart Automation) as an AIML Honours project and reproducible research contribution. A citizen describes a goal, reviews a plan and can resume after interruptions across independent services. Travel is the first domain. The core must accommodate other domains without a new execution engine.
+GovBridge is an agentic AI framework for cross-platform citizen service orchestration. It addresses fragmented government service delivery (SIH260129, Smart Automation) as an AIML Honours project and reproducible research contribution.
+
+A citizen describes a goal, reviews a plan and can resume after interruptions across independent services. Travel is the first domain. The core must accommodate other domains without requiring a new execution engine.
 
 ## Approved scope
 
-- Exactly five candidates are Karnataka KSRTC (jurisdiction assumed pending confirmation), TNSTC/SETC together, IRCTC, DigiLocker and Tamil Nadu e-pass. Preserve each even when blocked. [Integration evidence](INTEGRATIONS.md) governs permitted modes. No project API access is established.
-- Build a local-first modular monolith for an i5 laptop with 8 GB RAM and SSD as the target. Use Python, FastAPI, Pydantic, HTTPX, React, TypeScript, Vite, SQLite with migration support, pytest and Ruff. [Architecture](ARCHITECTURE.md) separates AI proposals from deterministic, persistent execution. Compare LangGraph with a lightweight custom approach before selecting either.
+- Exactly five integration candidates are Karnataka KSRTC (jurisdiction assumed pending confirmation), TNSTC/SETC together, IRCTC, DigiLocker and Tamil Nadu e-pass. Preserve each even when blocked. [Integration evidence](INTEGRATIONS.md) governs permitted modes. No authorized project API access is established.
+- Build a local-first modular monolith targeting an i5 laptop with 8 GB RAM and SSD. Use Python, FastAPI, Pydantic, HTTPX, React, TypeScript, Vite, SQLite with migration support, pytest and Ruff.
+- [Architecture](ARCHITECTURE.md) separates AI proposals from deterministic, persistent execution. Compare LangGraph with a lightweight custom approach before selecting either.
 - Deliver [requirements](REQUIREMENTS.md) in vertical slices. Check authorized feasibility first, use official handoffs when needed and reserve simulations for explicit test gaps. [Contracts](API_CONTRACTS.md) define boundaries.
 - Enforce [security](SECURITY.md) and human control throughout. Use synthetic development data. No autonomous authorization, access bypass, invented results or unapproved external transactions.
 - Compare fragmented navigation, deterministic orchestration, single-agent and multi-agent approaches under the [evaluation plan](EVALUATION.md). Keep experimental claims within the evidence.
-- Follow [engineering rules](../AGENTS.md) and the [task graph](TASK_GRAPH.md). Use verified concurrent capacity for independent work with exclusive ownership and concise context. The coordinator owns shared contracts and acceptance. Record actual activity in the [agent log](AGENT_LOG.md).
+- Follow [engineering rules](../AGENTS.md) and the [task graph](TASK_GRAPH.md). Use verified concurrent capacity when available, with exclusive file ownership and concise context. Record actual activity in the [agent log](AGENT_LOG.md).
 
 ## Milestone status
 
-| Milestone | Owner decision and boundary |
-| --- | --- |
-| M0 | Complete. Owner approved research and architecture with the amendments incorporated above. |
-| M1 | Done. Owner accepted the verified foundation on 9 December 2026. |
-| M2 | Implemented and verified on 9 December 2026. Awaiting owner acceptance. The dated Bengaluru–Ooty workflow offers assisted handoffs and page-local reports. All direct provider operations remain unavailable. |
-| M3–M10 | Planned. See [roadmap](ROADMAP.md) for dependencies and gates. |
+| Milestone | Status | Owner decision and boundary |
+| --- | --- | --- |
+| M0 | Done | Research and architecture approved. |
+| M1 | Done | Engineering foundation accepted on 9 December 2026. |
+| M2 | Done | Integration feasibility and first assisted journey workflow implemented and verified, subject to documented limitations. |
+| M3 | Next | Five provider adapters, common interfaces, capability enforcement and contract tests. |
+| M4–M10 | Planned | See [Roadmap](ROADMAP.md) for dependencies and acceptance gates. |
 
-M2 permits read-only feasibility checks, contracts and the first journey slice. No remote creation, commit, push, real transaction or government submission without explicit approval. Stop for M2 acceptance. Keep transient blockers in [handoff](HANDOFF.md).
+## M2 verification evidence
+
+- Backend automated tests: 25/25 passed.
+- Frontend smoke tests: 2/2 passed.
+- Production frontend build: passed.
+- TypeScript validation: passed.
+- Ruff lint and formatting: passed.
+- Browser rendering and local API connectivity: confirmed.
+- Manual browser journey submission: not independently confirmed.
+- Existing implementation committed and pushed at checkpoint `0f10323`.
+
+## Current integration boundaries
+
+- All five integration candidates remain within approved assisted-operation boundaries.
+- Direct provider API operations remain unavailable.
+- No authorized production API or sandbox credentials have been established.
+- Unknown fares, availability and permit requirements must remain unknown.
+- No external transactions, document retrieval or government submissions have been performed.
+- IRCTC portal connectivity remains unverified following timed-out requests.
+
+## M3 development scope
+
+- Implement reusable provider-independent adapter interfaces.
+- Implement adapters for all five approved integration candidates.
+- Reuse the existing capability registry and enforce operation permissions before dispatch.
+- Preserve separate TNSTC and SETC operator identities.
+- Validate normalized requests and responses.
+- Implement unsupported-operation and authorization-boundary tests.
+- Prioritize authorized provider access and official sandbox feasibility.
+- Preserve the existing journey workflow and regression tests.
+- Update canonical documentation and stop for owner acceptance.
+
+## Development workflow
+
+Development currently proceeds manually using PowerShell and VS Code because Codex is unavailable.
+
+- Follow dependency order and implement small, independently testable changes.
+- Reuse existing code, dependencies and approved contracts.
+- Run targeted tests before full regression verification.
+- Do not claim parallel subagent execution when unavailable.
+- Maintain concise checkpoints and reproducible verification evidence.
+- Require explicit owner approval before commits, pushes, external transactions, provider outreach or government submissions.
+
+Keep transient blockers and next actions in [Handoff](HANDOFF.md). Record consequential architectural changes in [Decisions](DECISIONS.md).
+
+No milestone may be marked accepted without owner approval.
