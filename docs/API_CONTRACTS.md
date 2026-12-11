@@ -56,3 +56,42 @@ response schema. No provider network calls are performed.
 
 Full transport normalization, provider payload mapping and transfer
 validation remain M4 work.
+
+
+## M4 implemented interoperability
+
+Canonical models represent locations, terminals, transport
+services, fares, availability, journey legs and transfers.
+
+Three synthetic provider formats are normalized into common
+transport models. Interstate and overnight journeys are supported.
+
+Transfer assessments distinguish FEASIBLE, INFEASIBLE and
+UNVERIFIED. Ranking excludes infeasible and sold-out journeys.
+Transfer feasibility and known availability take priority over
+cheapest, fastest or fewest-transfers preferences.
+
+GET /api/providers returns all five registered provider identities.
+
+POST /api/simulations/journeys accepts optional origin,
+destination and preference fields.
+
+Supported values:
+- origin: Bengaluru
+- destination: Ooty
+- preference: cheapest, fastest, fewest_transfers
+
+Unsupported fields and values return HTTP 422.
+
+Responses include MOCK mode, SYNTHETIC provenance,
+actionable=false, warnings and ranked itineraries.
+
+Simulation uses fixed single-passenger demonstration data.
+Transport fares exclude terminal transfer costs.
+Tickets are independent and connections are not guaranteed.
+
+No simulated inventory enters the assisted journey endpoint.
+No external provider requests or transactions are performed.
+
+General-purpose provider payload validation and durable
+execution remain future work.

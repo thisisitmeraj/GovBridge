@@ -1,4 +1,4 @@
-# GovBridge
+﻿# GovBridge
 
 This is the canonical approved baseline. Linked specifications refine it. Record changes here and explain consequential choices in [Decisions](DECISIONS.md).
 
@@ -24,7 +24,9 @@ A citizen describes a goal, reviews a plan and can resume after interruptions ac
 | M1 | Done | Engineering foundation accepted on 9 December 2026. |
 | M2 | Done | Integration feasibility and first assisted journey workflow implemented and verified, subject to documented limitations. |
 | M3 | Done | Owner accepted on 9 December 2026. All verification gates passed. |
-| M4 | Next | Registry and cross-platform interoperability. |
+| M4 | Done | Owner accepted on 11 December 2026. All verification gates passed. |
+| M5 | Next | Agentic planning and dependency graph validation. |
+| M6-M10 | Planned | See [Roadmap](ROADMAP.md). |
 | M5-M10 | Planned | See [Roadmap](ROADMAP.md). |
 
 ## M2 verification evidence
@@ -87,3 +89,23 @@ No milestone may be marked accepted without owner approval.
 - Manual implementation without parallel subagents.
 - No authorized live or sandbox API access established.
 - Owner accepted on 9 December 2026.
+
+## M4 verification evidence
+
+- Backend tests: 236/236 passed.
+- Simulation API tests: 17/17 passed.
+- Frontend smoke tests: 2/2 passed.
+- Ruff lint, TypeScript and production build passed.
+- Runtime health, provider discovery and simulation endpoints verified.
+- Canonical transport models and terminal registry implemented.
+- Three synthetic provider formats normalized.
+- TNSTC and SETC operator identities preserved.
+- Multimodal, interstate and overnight journeys tested.
+- Infeasible transfers and sold-out journeys excluded.
+- Unknown fares and unverified transfers preserved.
+- Deterministic itinerary comparison implemented.
+- Simulation results explicitly marked MOCK, SYNTHETIC and non-actionable.
+- Existing assisted journey workflow preserved.
+- No authorized provider API access established.
+- Implementation performed manually without parallel subagents.
+- Owner accepted on 11 December 2026.

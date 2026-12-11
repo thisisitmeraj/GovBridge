@@ -1,36 +1,45 @@
+﻿
 # Handoff
 
-M0, M1 and M2 are recorded as completed.
-M3 implementation and regression verification are complete.
-M3 accepted by owner on 9 December 2026.
+M0-M3 completed and accepted.
+M4 implementation and regression verification complete.
+M4 accepted by owner on 11 December 2026.
 
 ## Verification
 
-- Backend: 125/125 tests passed.
-- Frontend smoke tests: 2/2 passed.
-- Ruff lint, TypeScript and production build passed.
-- Five provider adapters and central registry verified.
-- Existing journey endpoint integrated with adapters.
-- No external transactions or provider API calls performed.
+- Backend: 236/236 tests passed.
+- Simulation API: 17/17 tests passed.
+- Frontend: 2/2 smoke tests passed.
+- Ruff, TypeScript and production build passed.
+- Runtime API checks passed.
+- Five-provider discovery verified by automated tests.
+- Three transport formats normalized and compared.
+- Existing assisted journey workflow preserved.
 
 ## Limitations
 
-- All integrations remain assisted-only.
+- All real integrations remain assisted-only.
 - No authorized production or sandbox API access.
-- Interactive browser journey submission not independently verified.
+- Simulation uses fixed synthetic routes and dates.
+- Simulation frontend integration remains pending.
+- General-purpose provider payload validation remains pending.
 - Full security audit remains pending.
+- Durable execution and recovery remain unimplemented.
 - Development performed manually without parallel subagents.
 
 ## Next milestone
 
-M4: Registry and cross-platform interoperability.
+M5: Agentic AI planning.
 
-- Provider-independent transport normalization.
-- Canonical locations and terminals.
-- Compare three transport provider formats.
-- Interstate and overnight journey handling.
-- Missing fare and availability handling.
-- Transfer feasibility validation.
-- Explicitly labelled synthetic test fixtures.
+- Compare lightweight custom orchestration with LangGraph.
+- Implement structured citizen intent.
+- Implement dependency graph planning.
+- Support direct and connected journeys.
+- Coordinate transport, document and permit requirements.
+- Validate plans deterministically.
+- Reject unauthorized operations and invalid dependencies.
+- Separate AI proposals from execution.
+- Record experimental evidence and architecture decisions.
 
-M4 is approved to begin.
+M5 is approved to begin.
+

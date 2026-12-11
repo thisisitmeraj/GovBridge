@@ -8,8 +8,10 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from .adapters.contracts import OperationRequest, Provider
 from .adapters.registry import execute_operation
 from .capabilities import Capability
+from .simulation_api import router as simulation_router
 
 app = FastAPI(title="GovBridge", openapi_url=None)
+app.include_router(simulation_router)
 
 
 @app.get("/health")
