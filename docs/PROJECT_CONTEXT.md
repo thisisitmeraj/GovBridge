@@ -1,4 +1,4 @@
-﻿# GovBridge
+# GovBridge
 
 This is the canonical approved baseline. Linked specifications refine it. Record changes here and explain consequential choices in [Decisions](DECISIONS.md).
 
@@ -10,7 +10,7 @@ A citizen describes a goal, reviews a plan and can resume after interruptions ac
 
 - Exactly five integration candidates are Karnataka KSRTC (jurisdiction assumed pending confirmation), TNSTC/SETC together, IRCTC, DigiLocker and Tamil Nadu e-pass. Preserve each even when blocked. [Integration evidence](INTEGRATIONS.md) governs permitted modes. No authorized project API access is established.
 - Build a local-first modular monolith targeting an i5 laptop with 8 GB RAM and SSD. Use Python, FastAPI, Pydantic, HTTPX, React, TypeScript, Vite, SQLite with migration support, pytest and Ruff.
-- [Architecture](ARCHITECTURE.md) separates AI proposals from deterministic, persistent execution. Compare LangGraph with a lightweight custom approach before selecting either.
+- [Architecture](ARCHITECTURE.md) separates AI proposals from deterministic, persistent execution. Custom Python orchestration approved on 11 December 2026 following comparative experiments.
 - Deliver [requirements](REQUIREMENTS.md) in vertical slices. Check authorized feasibility first, use official handoffs when needed and reserve simulations for explicit test gaps. [Contracts](API_CONTRACTS.md) define boundaries.
 - Enforce [security](SECURITY.md) and human control throughout. Use synthetic development data. No autonomous authorization, access bypass, invented results or unapproved external transactions.
 - Compare fragmented navigation, deterministic orchestration, single-agent and multi-agent approaches under the [evaluation plan](EVALUATION.md). Keep experimental claims within the evidence.
@@ -25,9 +25,8 @@ A citizen describes a goal, reviews a plan and can resume after interruptions ac
 | M2 | Done | Integration feasibility and first assisted journey workflow implemented and verified, subject to documented limitations. |
 | M3 | Done | Owner accepted on 9 December 2026. All verification gates passed. |
 | M4 | Done | Owner accepted on 11 December 2026. All verification gates passed. |
-| M5 | Next | Agentic planning and dependency graph validation. |
+| M5 | Done | Owner accepted on 12 December 2026 with documented limitations. |
 | M6-M10 | Planned | See [Roadmap](ROADMAP.md). |
-| M5-M10 | Planned | See [Roadmap](ROADMAP.md). |
 
 ## M2 verification evidence
 
@@ -109,3 +108,38 @@ No milestone may be marked accepted without owner approval.
 - No authorized provider API access established.
 - Implementation performed manually without parallel subagents.
 - Owner accepted on 11 December 2026.
+
+## M5.1 verification evidence
+
+- Custom Python orchestration approved by owner.
+- Custom and LangGraph performance and reliability experiments passed.
+- Persistent approval and local duplicate prevention tested across processes.
+- Backend regression tests: 236/236 passed.
+- Ruff lint and formatting passed.
+- LangGraph remains an isolated experimental dependency.
+- Full durable graph execution and external recovery remain pending.
+- See [experimental results](../experiments/orchestration/RESULTS.md).
+
+## M5 final verification evidence
+
+- Backend regression: 433/433 tests passed.
+- Internal planning tests: 146/146 passed.
+- Planning API tests: 26/26 passed.
+- Planning input security tests: 25/25 passed.
+- Final acceptance scenarios: 12/12 passed.
+- Structured citizen intent and clarification implemented.
+- Deterministic dependency graph validation implemented.
+- Transport, document and permit planning workers implemented.
+- Gemini structured output integration verified using synthetic data.
+- Three concurrent AI planning workers demonstrated.
+- Bounded inference concurrency, retries and logical call budgets implemented.
+- Aggregate and per-agent token accounting implemented.
+- Intent and dependency planning REST endpoints verified at runtime.
+- Direct, connected and document/permit dependency graphs tested.
+- Consequential operations and approval bypass rejected.
+- All generated plans remain non-actionable.
+- Connected-journey acceptance uses manually constructed synthetic graphs.
+- Automatic connected-route planning remains outstanding.
+- No authorized government API access or external transactions.
+- Durable execution and recovery remain future work.
+- Owner accepted on 12 December 2026.

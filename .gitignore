@@ -20,3 +20,5 @@ dist/
 .vscode/
 Thumbs.db
 .DS_Store
+
+.venv-experiment/

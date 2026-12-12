@@ -14,3 +14,34 @@ Bind development services to loopback, limit browser origins to required clients
 Persist intent, approval reference and unique operation key before dispatch. Atomically claim work and record transitions. Track payment, issuance and refund separately with provider references. On timeout or restart reconcile against authoritative status before retrying. Bound retries with backoff to safe operations and reuse supported idempotency keys. If outcome remains unknown, suspend for human review. Preserve successful legs and explain compensation options. Never infer success from a redirect.
 
 Audit actor, task, timestamps, mode, decision reason, redacted references, transition and outcome. Restrict audit access and retention. Test concurrent duplicate requests, lost acknowledgements, reordered callbacks and crashes around dispatch. Require at most one external effect and an explainable final or pending state. See [evaluation](EVALUATION.md).
+
+## M5 implemented planning controls
+
+- Strict request fields and bounded citizen input.
+- Strict passenger and budget integer validation.
+- Canonical ISO dates and rejection of past departures.
+- Supported location and domain validation.
+- Provider capability and operation allowlists.
+- Deterministic rejection of cycles and invalid dependencies.
+- Requested transport mode coverage checks.
+- Mandatory citizen review and provider approval requirements.
+- Consequential operations blocked by travel planning policy.
+- Explicit external inference opt-in for internal AI calls.
+- Bounded inference concurrency and retry attempts.
+- Gemini credentials supplied through process environment variables.
+- Synthetic data used for live inference verification.
+
+## Outstanding planning security controls
+
+Internal inference opt-in is not a durable consent mechanism.
+Direct LLM client calls do not universally share the coordinator
+inference budget.
+
+Authentication, ownership, request-body size limits, rate
+limiting, validation-error redaction, sensitive-data filtering
+and durable authorization remain outstanding.
+
+Rotate any exposed Gemini credential before further use.
+
+The Starlette TestClient dependency warning remains unresolved.
+A full security audit is required before deployment.

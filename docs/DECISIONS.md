@@ -1,4 +1,4 @@
-# Architecture decisions • 8 December 2026
+# Architecture decisions â€¢ 8 December 2026
 
 The [approved baseline](PROJECT_CONTEXT.md) governs scope. Record changes here with their evidence and consequences.
 
@@ -7,8 +7,25 @@ The [approved baseline](PROJECT_CONTEXT.md) governs scope. Record changes here w
 | One local modular monolith, React/TypeScript/Vite client and Python/FastAPI server | The approved client supersedes the original template proposal. A same-origin development proxy keeps the backend private to loopback. Split services only for measured isolation or scaling needs. |
 | SQLite first | Keep storage operations behind a narrow persistence boundary. Introduce versioned migrations with the first schema, test upgrades on copied fixtures and verify backup restoration. Keep domain types independent of SQLite. Evaluate PostgreSQL when concurrent writes or multiple hosts warrant it. |
 | Deterministic execution and durable approvals | The planner proposes typed steps. The executor owns authorization, arithmetic, transitions and external effects. No model or graph framework can override those gates. |
-| Defer orchestration framework selection | Run the same small branching journey with a lightweight custom planner and LangGraph. Measure correctness, restart and approval behavior, memory, latency, dependency cost and implementation effort on this laptop. Record results before choosing. Reject any option that loses approvals or repeats effects. |
+| Adopt custom Python orchestration | Owner approved on 11 December 2026. Experiments demonstrated concurrent execution, approval gating, failure blocking and local restart recovery with approximately 71% lower final RSS than LangGraph. See [experimental results](../experiments/orchestration/RESULTS.md). Revisit if workflow complexity warrants it. |
 | Deliver a narrow journey early | Verify provider permissions first. Take one supported operation from intent through evidence and a visible outcome. Use an official handoff when blocked. Limit synthetic cases to contracts and controlled evaluation. |
 | Keep development logs separate from future application telemetry | Native worker evidence belongs in AGENT_LOG. The future citizen interface reads authorized application events only. |
 
 M1 has no database schema, AI runtime, external provider calls or credential requirement.
+
+## M5 planning decisions - 12 December 2026
+
+- Retain deterministic orchestration as the authority for
+  dependency validation and future execution.
+- Use Gemini behind a replaceable structured-output client.
+- Preserve a deterministic baseline without external inference.
+- Use three specialized planning workers with bounded concurrency.
+- Restrict model proposals to known provider capabilities.
+- Track logical calls separately from HTTP attempts.
+- Record unknown token usage rather than assuming zero consumption.
+- Expose deterministic planning through REST endpoints first.
+- Defer external AI access through the citizen API until
+  authorization and privacy boundaries are implemented.
+- Keep all planning results non-actionable.
+- Treat synthetic dependency graphs as structural evidence,
+  not proof of real journey feasibility.

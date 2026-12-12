@@ -15,6 +15,53 @@ The [approved stack](PROJECT_CONTEXT.md) runs locally as a modular monolith. The
 
 Travel owns stop identity, route matching, schedules, quote comparison, connection feasibility and recovery ranking. Its transport contract extends the generic adapter for all three transport candidates. Preserve operator-specific evidence and uncertainty. A journey groups independently tracked legs. Replan affected dependencies and invalidate approvals when material terms change. Document and permit steps exchange only consented fields. New domains register capabilities and schemas without changing execution rules.
 
-## Open framework decision
+## Approved orchestration framework
 
-Compare a small custom planner/executor integration with LangGraph using identical graphs, restart failures, approval pauses and tool permissions. Measure correctness, memory, latency, dependency cost and implementation effort. Adopt extra machinery only for demonstrated benefit. Keep durable effect handling under application control in either case.
+Custom Python orchestration was approved on 11 December 2026.
+Use deterministic dependency graphs, bounded concurrency and
+application-controlled SQLite persistence.
+
+LangGraph remains an experimental reference.
+
+## Structured citizen intent
+
+The planning layer validates travel constraints, normalizes
+locations and identifies missing information.
+
+Deterministic extraction provides an experimental baseline.
+All interpreted requests remain non-actionable.
+Optional Gemini planning is implemented. Durable execution remains future work.
+
+## M5 implemented planning architecture
+
+Citizen input passes through structured intent extraction,
+clarification, specialized planning workers, deterministic
+dependency validation and citizen review.
+
+The deterministic baseline requires no external inference.
+
+Optional Gemini inference uses schema-validated structured
+outputs through a replaceable LLM client interface.
+
+Three specialized workers cover transport, documents and
+permits. AI proposals are restricted to allowed candidates.
+The deterministic validator remains authoritative.
+
+The AI coordinator limits logical inference calls to three
+per planning run. A shared process-level semaphore limits
+concurrent inference through the limited client to three.
+
+Transient HTTP failures use bounded retries.
+Usage accounting records aggregate and per-agent token
+metadata, HTTP attempts and unknown usage.
+
+Planning results and activity measurements are currently
+in-memory. They are not durable execution events.
+
+Connected and document/permit dependency graphs have
+synthetic acceptance coverage. Automatic connected-route
+generation and evidence-based document requirements
+remain outstanding.
+
+The REST planning endpoints expose deterministic planning
+only. No model can authorize or execute transactions.

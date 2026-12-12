@@ -95,3 +95,62 @@ No external provider requests or transactions are performed.
 
 General-purpose provider payload validation and durable
 execution remain future work.
+
+## M5.2 internal intent contracts
+
+CitizenIntent contains a goal, domain and typed constraints.
+TravelConstraints supports canonical locations, departure date,
+transport mode, passengers, budget in paise and preference.
+
+IntentAssessment identifies missing information.
+
+ClarificationResult returns READY, NEEDS_CLARIFICATION or INVALID.
+All interpretations are non-actionable.
+
+READY indicates planning readiness only, not authorization.
+Natural-language extraction is a limited deterministic baseline.
+The internal contracts are exposed through deterministic planning endpoints in M5.8.
+
+## M5 implemented planning endpoints
+
+### POST /api/planning/intent
+
+Accepts a JSON object containing only text.
+
+Text must be a nonblank string of at most 2000 characters.
+
+Returns:
+- status: READY, NEEDS_CLARIFICATION or INVALID
+- intent: structured citizen intent or null
+- questions: clarification questions
+- mode: DETERMINISTIC
+- actionable: false
+
+Malformed requests return HTTP 422.
+
+### POST /api/planning/plan
+
+Accepts a validated CitizenIntent containing goal, domain
+and travel constraints.
+
+Returns:
+- plan: non-actionable dependency plan
+- graph: topological order and dependency batches
+- activity: measured planning worker activity
+- mode: DETERMINISTIC
+- actionable: false
+
+Incomplete intents and invalid plans return HTTP 422.
+
+Planning validates requested transport coverage, supported
+operations, dependencies and final citizen review.
+
+Provider operations require approval. Approval flags
+describe requirements, not granted authorization.
+
+Unknown fields, invalid integer types, invalid dates,
+unsupported domains and consequential planning operations
+are rejected.
+
+Neither endpoint performs external inference, provider
+requests, bookings, document retrieval or submissions.
