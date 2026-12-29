@@ -2,7 +2,9 @@ from datetime import date as Date
 from datetime import datetime, timedelta, timezone
 from typing import Literal
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .adapters.contracts import OperationRequest, Provider
@@ -10,10 +12,37 @@ from .adapters.registry import execute_operation
 from .capabilities import Capability
 from .planning_api import router as planning_router
 from .simulation_api import router as simulation_router
+from .workflow_core_api import router as workflow_core_router
+from .workflow_execution_api import router as workflow_execution_router
 
 app = FastAPI(title="GovBridge", openapi_url=None)
 app.include_router(simulation_router)
 app.include_router(planning_router)
+app.include_router(workflow_core_router)
+app.include_router(workflow_execution_router)
+
+
+@app.middleware("http")
+async def limit_workflow_body(request: Request, call_next):
+    if (
+        request.url.path.startswith("/api/workflows")
+        and len(await request.body()) > 262_144
+    ):
+        return JSONResponse(status_code=413, content={"detail": "Request too large"})
+    return await call_next(request)
+
+
+@app.exception_handler(RequestValidationError)
+async def sanitized_validation_error(
+    request: Request, exc: RequestValidationError
+) -> JSONResponse:
+    if request.url.path.startswith("/api/workflows"):
+        return JSONResponse(
+            status_code=422, content={"detail": "Invalid workflow request"}
+        )
+    from fastapi.exception_handlers import request_validation_exception_handler
+
+    return await request_validation_exception_handler(request, exc)
 
 
 @app.get("/health")

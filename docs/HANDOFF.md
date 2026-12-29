@@ -2,83 +2,90 @@
 
 ## Current checkpoint
 
-M0-M4 accepted.
-M5 implementation and scoped verification complete.
-M5 accepted by owner on 12 December 2026.
+Updated: 25 December 2026.
+
+M0-M5 accepted.
+M6.1-M6.7 implemented and verified.
+M6.8 implementation and security regression complete.
+M6.8 accepted on 25 December 2026.
+
+M6.9 and M6.10 accepted by the owner on 26 December 2026 with documented limitations. M6 is Done.
 
 ## Latest verification
 
-- Backend regression: 433/433 passed.
-- Internal planning: 146/146 passed.
-- Planning API: 26/26 passed.
-- Planning security: 25/25 passed.
-- Final acceptance scenarios: 12/12 passed.
+- Backend regression: 1251/1251 passed.
+- Duration: 682.45 seconds.
 - Ruff lint: passed.
-- Runtime deterministic planning API: passed.
+- Ruff formatting: 168 files passed.
+- SQLite schema version: 16.
+- Audit replacement tests: 22/22 passed.
+- M6.9 focused tests: 9/9 passed.
+- Full regression: 1327/1327 passed in 1540.05 seconds.
+- M6.10 API targeted tests: 18/18 passed.
+- M6.10 full backend regression: 1346/1346 passed in 626.53 seconds.
 - Frontend verification remains from M4.
+- Known Starlette TestClient deprecation warning remains.
+- Non-blocking CRLF warning remains.
 
-## Orchestration evidence
+## Implemented durable execution
 
-Custom Python orchestration approved on 11 December 2026.
+- Versioned SQLite migrations.
+- Persistent workflow revisions and dependency graphs.
+- Workflow and step state machines.
+- Scoped consent and immutable action approvals.
+- Atomic claims and stable operation keys.
+- Dispatch-time authorization checks.
+- Assisted executor and bounded concurrent scheduling.
+- Persistent handoff evidence and acknowledgement.
+- Internal validation and citizen review.
+- Local workflow finalization and progress aggregation.
+- Transactional, redacted and owner-scoped audit logging.
+- Audit integrity and replacement protection.
 
-The comparative experiment recorded approximately 71 percent
-lower final RSS than LangGraph under its synthetic workload.
+## Prior research evidence
 
-See experiments/orchestration/RESULTS.md for methodology
-and limitations.
+M5 planning evidence remains in PROJECT_CONTEXT.md.
+Custom Python orchestration remains the approved framework.
+See experiments/orchestration/RESULTS.md.
 
-## Live AI evidence
+Gemini structured inference and three-worker concurrency
+were previously verified using synthetic inputs.
 
-Gemini structured output and citizen intent extraction verified
-using synthetic inputs.
+## Outstanding limitations
 
-Final concurrent planning experiment:
-
-- Specialized AI workers: 3.
-- Logical inference calls: 3.
-- HTTP attempts: 6.
-- Successful responses: 3.
-- Failed attempts: 3.
-- Reported prompt tokens: 359.
-- Reported output tokens: 198.
-- Reported total tokens: 557.
-- Attempts with unknown token usage: 3.
-- Total elapsed time: 8.836 seconds.
-- Three-worker overlap: 2.057 seconds.
-
-Overlap demonstrates client-side concurrent activity.
-Reported tokens do not establish complete billable usage.
-
-## Limitations
-
-- All government integrations remain assisted-only.
+- All five government integrations remain assisted-only.
 - No authorized production or sandbox provider API access.
-- Synthetic inventory remains separate from assisted operations.
 - Automatic connected-route generation remains outstanding.
-- Document and permit acceptance graphs are synthetic.
-- No automatic document retrieval or permit submission.
-- AI planning is internal; REST planning is deterministic.
-- Planning activity and usage accounting are not persisted.
-- Durable approvals, execution and recovery are unimplemented.
-- Full authentication and security audit remain outstanding.
-- Starlette TestClient dependency warning remains.
+- Local completion does not establish external completion.
+- Interrupted dispatch recovery is implemented and verified.
+- Planning activity and token accounting are not persisted.
+- Persistence ownership checks are not API authentication.
+- Privileged database tampering remains outside audit guarantees.
+- Historical audit authenticity is not independently established.
+- Audit retention and migration checksums remain outstanding.
+- Full security audit remains outstanding.
 - Development performed manually without parallel coding agents.
 
-## Next milestone
+## Next actions
 
-M6: Durable workflow execution.
+1. M7: Transaction recovery and replanning, after separate owner authorization.
 
-M6 approved to begin.
+## M6.9 limitations and risks
 
-1. Inspect persistence requirements and existing dependencies.
-2. Design versioned SQLite migrations.
-3. Persist workflow revisions and dependency graphs.
-4. Implement explicit workflow and step state transitions.
-5. Bind approvals to actor, scope and immutable payload.
-6. Implement atomic work claims and stable operation keys.
-7. Persist redacted execution events.
-8. Verify restart recovery and authorization rejection.
-9. Preserve assisted-only provider boundaries.
+- Recovery proves local SQLite state safety, not provider-side idempotency.
+- Unknown external outcomes still require authoritative provider reconciliation or human review.
+- Persistence ownership checks are not API authentication.
+- Privileged database tampering, audit retention and migration checksums remain outside this checkpoint.
+- No provider API or sandbox access is authorized.
+- Recovery-specific audit reason/event remains deferred. Reconciliation currently uses the shared RECONCILIATION_REQUIRED event and ADAPTER_OUTCOME_UNKNOWN code.
+
+## Repository status
+
+Latest verified implementation remains uncommitted.
+
+Published checkpoint 0dfa93d has an unrelated Azure commit
+message but contains GovBridge persistence changes.
+Preserve published history; do not amend or force-push.
 
 Do not commit, push or perform external transactions
 without explicit owner approval.

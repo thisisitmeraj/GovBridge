@@ -65,3 +65,39 @@ remain outstanding.
 
 The REST planning endpoints expose deterministic planning
 only. No model can authorize or execute transactions.
+
+## M6 implemented durable execution architecture
+
+The persistence layer uses SQLite with versioned migrations,
+foreign keys, WAL, FULL synchronous mode and recursive triggers.
+
+Workflow revisions and dependency graphs are persisted with
+immutable operation identities.
+
+Execution follows this sequence:
+
+1. Validate the persisted workflow and dependency graph.
+2. Preview and approve the exact assisted action.
+3. Atomically consume approval and claim the operation.
+4. Revalidate authorization immediately before dispatch.
+5. Invoke the permitted assisted adapter.
+6. Persist handoff evidence or reconciliation-required state.
+7. Obtain citizen acknowledgement of the handoff.
+8. Validate local evidence and confirm citizen review.
+9. Finalize local workflow completion.
+
+The scheduler supports up to three concurrent workers.
+Dependencies and authorization remain deterministic gates.
+
+Successful audit events share the transaction of their
+associated business mutation. Authorization denials are
+recorded separately after rollback.
+
+Audit records use explicit field allowlists, owner-scoped
+pagination, reference constraints and replacement protection.
+
+Schema version 16 is verified.
+
+Local workflow completion does not prove external service
+completion. Durable execution is implemented internally;
+restart recovery and REST integration remain outstanding.

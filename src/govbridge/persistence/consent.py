@@ -4,6 +4,7 @@ from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from .audit_integration import record_event
 from .database import transaction
 from .repository import canonical_json, get_workflow
 from .transitions import AuthorizationRequired
@@ -110,6 +111,15 @@ def grant_consent(
             ),
         )
 
+        record_event(
+            db,
+            workflow_id,
+            owner_id,
+            "CONSENT_GRANTED",
+            revision=revision,
+            consent_id=consent_id,
+        )
+
     return consent_id
 
 
@@ -168,6 +178,20 @@ def revoke_consent(
     with transaction(db):
         get_workflow(db, workflow_id, owner_id)
 
+        row = db.execute(
+            """
+            SELECT revision FROM consents
+            WHERE id = ?
+              AND workflow_id = ?
+              AND actor_id = ?
+              AND revoked_at IS NULL
+            """,
+            (consent_id, workflow_id, owner_id),
+        ).fetchone()
+
+        if row is None:
+            raise AuthorizationRequired("Consent cannot be revoked")
+
         result = db.execute(
             """
             UPDATE consents
@@ -187,3 +211,12 @@ def revoke_consent(
 
         if result.rowcount != 1:
             raise AuthorizationRequired("Consent cannot be revoked")
+
+        record_event(
+            db,
+            workflow_id,
+            owner_id,
+            "CONSENT_REVOKED",
+            revision=row["revision"],
+            consent_id=consent_id,
+        )

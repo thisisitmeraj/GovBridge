@@ -36,6 +36,10 @@ Open [the client](http://127.0.0.1:5173/). Compare [direct health](http://127.0.
 
 ## Verify
 
+### Local durable workflow API
+
+Set a random server-only token before starting Uvicorn, for example with Python's secrets.token_urlsafe(32). Set GOVBRIDGE_LOCAL_TOKEN to that value and optionally GOVBRIDGE_DB_PATH to an absolute local SQLite path. Send the token as an Authorization Bearer header to /api/workflows. The server assigns the actor local-owner; client owner fields are rejected. Keep the token out of the frontend and source control. This is a single-user development interface.
+
 With both development servers running, run `npm.cmd --prefix frontend test` in a third terminal. It checks the page, health and assisted journey through the proxy. Stop the development client before starting preview on the same port. If using a different frontend port with `-- --port 15174`, set `$env:GOVBRIDGE_TEST_PORT='15174'` in the test terminal.
 
 ```powershell

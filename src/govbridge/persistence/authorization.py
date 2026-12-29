@@ -4,7 +4,7 @@ from pydantic import BaseModel, ConfigDict
 
 from .approval import describe_action, require_approval
 from .consent import check_context
-from .database import transaction
+from .denial_audit import authorization_transaction
 from .integrity import verify_graph
 from .repository import (
     WorkflowNotFound,
@@ -113,7 +113,13 @@ def evaluate_authorization(
     approval_id: str,
     revision: int = 1,
 ) -> AuthorizationResult:
-    with transaction(db):
+    with authorization_transaction(
+        db,
+        workflow_id,
+        owner_id,
+        revision,
+        step_id=step_id,
+    ):
         return check_authorization(
             db,
             workflow_id,

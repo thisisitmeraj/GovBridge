@@ -111,6 +111,16 @@ READY indicates planning readiness only, not authorization.
 Natural-language extraction is a limited deterministic baseline.
 The internal contracts are exposed through deterministic planning endpoints in M5.8.
 
+## M6.10 local persistence API
+
+All routes under /api/workflows require an exact Bearer token configured as GOVBRIDGE_LOCAL_TOKEN. The server assigns actor local-owner; owner fields and headers cannot select another actor. Configure GOVBRIDGE_DB_PATH for a local SQLite file. Request bodies are limited to 256 KiB. Workflow requests reject extra fields and return sanitized validation and persistence errors.
+
+POST /api/workflows accepts a validated DependencyPlan in the plan field. GET /api/workflows/{id} returns the owner-scoped state, current plan and step summary. Consent routes grant and revoke scoped DigiLocker consent. Approval preview returns the exact action and hash; grant requires that reviewed hash, and revocation is explicit.
+
+POST /api/workflows/{id}/claims requires step ID, approval ID and revision. POST /attempts/{attempt_id}/execute and POST /schedule require an explicit revision body. Additional routes acknowledge handoffs, run internal validation, preview and confirm citizen review, and finalize local workflow state. GET /progress returns derived state. GET /audit uses after_sequence and bounded limit (1–100), returning redacted events and the next cursor. POST /attempts/{attempt_id}/recover only reconciles an interrupted dispatch. It never invokes an adapter or grants new authorization.
+
+All workflow IDs and actor identity are checked by persistence functions. Assisted execution returns external_completion_verified=false. Local finalization does not prove a booking or provider outcome. Recovery-specific audit semantics remain deferred and use the shared reconciliation event.
+
 ## M5 implemented planning endpoints
 
 ### POST /api/planning/intent

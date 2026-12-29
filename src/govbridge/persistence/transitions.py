@@ -1,5 +1,6 @@
 import sqlite3
 
+from .audit_integration import record_event
 from .database import transaction
 from .repository import WorkflowNotFound, get_workflow, utc_now
 from .states import (
@@ -48,6 +49,14 @@ def transition_workflow(
         if target == WorkflowState.REPLANNING:
             raise InvalidTransition("Revision management is not enabled")
 
+        revision = db.execute(
+            "SELECT MAX(revision) FROM workflow_revisions WHERE workflow_id = ?",
+            (workflow_id,),
+        ).fetchone()[0]
+
+        if revision is None:
+            raise WorkflowNotFound("Workflow revision not found")
+
         result = db.execute(
             "UPDATE workflows SET state = ?, updated_at = ? "
             "WHERE id = ? AND owner_id = ? AND state = ?",
@@ -56,6 +65,16 @@ def transition_workflow(
 
         if result.rowcount != 1:
             raise StaleState("Workflow state has changed")
+
+        record_event(
+            db,
+            workflow_id,
+            owner_id,
+            "WORKFLOW_TRANSITION",
+            revision=revision,
+            previous_state=current.value,
+            next_state=target.value,
+        )
 
 
 def transition_step(
@@ -140,3 +159,14 @@ def transition_step(
 
         if result.rowcount != 1:
             raise StaleState("Step state has changed")
+
+        record_event(
+            db,
+            workflow_id,
+            owner_id,
+            "STEP_TRANSITION",
+            revision=revision,
+            step_id=step_id,
+            previous_state=current.value,
+            next_state=target.value,
+        )

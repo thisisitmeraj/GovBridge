@@ -29,3 +29,24 @@ M1 has no database schema, AI runtime, external provider calls or credential req
 - Keep all planning results non-actionable.
 - Treat synthetic dependency graphs as structural evidence,
   not proof of real journey feasibility.
+
+## M6 implementation decisions - 25 December 2026
+
+| Decision | Rationale and boundary |
+|---|---|
+| SQLite schema version 16 | Incremental migrations preserve existing data and support tested upgrades. |
+| Immutable operation identity | Bind approvals and claims to exact reviewed actions. |
+| Atomic approval consumption | Prevent concurrent duplicate local claims. |
+| Dispatch-time revalidation | Reject stale authorization before adapter invocation. |
+| Assisted-only execution | Preserve provider authorization boundaries. |
+| Maximum three execution workers | Bound resource consumption on the target laptop. |
+| Explicit local completion | Never equate a handoff with an external transaction. |
+| Transactional success auditing | Roll back business mutations if required audit insertion fails. |
+| Separate denial auditing | Preserve rejection semantics after business rollback. |
+| Explicit audit field allowlist | Prevent accidental disclosure through future schema changes. |
+| Recursive triggers and logical replacement guards | Prevent tested SQLite replacement paths from rewriting audit history. |
+| Preserve published Git history | Do not rewrite the earlier incorrectly labelled GovBridge commit. |
+
+Verification: 1251 backend tests passed, including 22 audit
+replacement tests. These are scoped engineering results,
+not proof of production security or external transaction safety.

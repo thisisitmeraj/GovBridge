@@ -25,6 +25,7 @@ def test_connection_configuration(tmp_path):
 
     with connect_database(path) as db:
         assert db.execute("PRAGMA foreign_keys").fetchone()[0] == 1
+        assert db.execute("PRAGMA recursive_triggers").fetchone()[0] == 1
 
         assert db.execute("PRAGMA journal_mode").fetchone()[0] == "wal"
 
@@ -36,7 +37,7 @@ def test_connection_configuration(tmp_path):
 def test_migration(tmp_path):
     with connect_database(tmp_path / "test.db") as db:
         assert schema_version(db) == 0
-        assert migrate(db) == 4
+        assert migrate(db) == 16
 
         tables = {
             row[0]
@@ -45,12 +46,13 @@ def test_migration(tmp_path):
 
         assert "workflows" in tables
         assert "workflow_revisions" in tables
+        assert "audit_events" in tables
 
 
 def test_migration_idempotency(tmp_path):
     with connect_database(tmp_path / "test.db") as db:
-        assert migrate(db) == 4
-        assert migrate(db) == 4
+        assert migrate(db) == 16
+        assert migrate(db) == 16
 
 
 def test_restart_persistence(tmp_path):
@@ -60,7 +62,7 @@ def test_restart_persistence(tmp_path):
         migrate(db)
 
     with connect_database(path) as db:
-        assert schema_version(db) == 4
+        assert schema_version(db) == 16
 
 
 def test_future_schema_rejected(tmp_path):

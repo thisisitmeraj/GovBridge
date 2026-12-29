@@ -26,7 +26,8 @@ A citizen describes a goal, reviews a plan and can resume after interruptions ac
 | M3 | Done | Owner accepted on 9 December 2026. All verification gates passed. |
 | M4 | Done | Owner accepted on 11 December 2026. All verification gates passed. |
 | M5 | Done | Owner accepted on 12 December 2026 with documented limitations. |
-| M6-M10 | Planned | See [Roadmap](ROADMAP.md). |
+| M6 | Done | Owner accepted M6.9 and M6.10 on 26 December 2026 with documented limitations. |
+| M7-M10 | Planned | See [Roadmap](ROADMAP.md). |
 
 ## M2 verification evidence
 
@@ -143,3 +144,53 @@ No milestone may be marked accepted without owner approval.
 - No authorized government API access or external transactions.
 - Durable execution and recovery remain future work.
 - Owner accepted on 12 December 2026.
+
+## M6.1-M6.8 verification evidence - 25 December 2026
+
+- Backend regression: 1251/1251 passed.
+- Regression duration: 682.45 seconds.
+- Ruff lint passed; 168 files formatted.
+- SQLite schema version: 16.
+- Persistent workflow revisions and dependency graphs implemented.
+- Explicit workflow and step state machines implemented.
+- Scoped consent and immutable action approvals implemented.
+- Atomic claims and stable operation keys implemented.
+- Dispatch-time authorization revalidation implemented.
+- Assisted execution and bounded concurrent scheduling implemented.
+- Handoff acknowledgement, validation and citizen review implemented.
+- Local workflow finalization and progress aggregation implemented.
+- Persistent, owner-scoped and redacted audit logging implemented.
+- Successful audit events share business mutation transactions.
+- Authorization denial logging preserves the original rejection.
+- Migration rollback and historical schema upgrades tested.
+- Audit replacement vulnerability reproduced and mitigated.
+- All six secondary audit uniqueness indexes tested.
+- Replacement security regression: 22/22 passed.
+- No external government transactions performed.
+- M6.9 restart verification and M6.10 API integration are complete and owner accepted.
+- M6.8 accepted by owner on 25 December 2026.
+
+## M6.9 verification evidence
+
+- M6.9.4g security regressions: 5/5 passed.
+- M6.9.4h interrupted-dispatch restart regressions: 2/2 passed.
+- M6.9.5 authorization revalidation after restart: passed, including revoked and expired approvals.
+- M6.9.6 duplicate execution prevention: 2/2 passed.
+- M6.9.7 end-to-end restart and security scenarios: included in the focused and full suites.
+- Focused M6.9 checkpoint suite: 9/9 passed.
+- Full backend regression: 1327/1327 passed.
+- Full regression duration: 1540.05 seconds.
+- Recovery revalidates current revision and historical approval/action binding inside the outcome transaction. Later expiry or revocation permits reconciliation without a new effect.
+- Interrupted dispatch recovery never invokes a provider operation.
+- Existing Starlette/httpx deprecation warning remains.
+- M6.9 was accepted by the owner with documented limitations.
+
+## M6.10 verification evidence
+
+- Local bearer authentication derives a fixed server-side actor. Workflow routes enforce ownership through persistence.
+- Typed workflow, consent, approval, execution, review, progress, audit and recovery endpoints are integrated.
+- Recovery remains reconciliation-only. Assisted execution does not verify external completion.
+- API targeted tests: 18/18 passed.
+- Full backend regression: 1346/1346 passed in 626.53 seconds.
+- One existing Starlette/httpx deprecation warning remains.
+- M6.10 is verified and owner accepted. M7 has not started.

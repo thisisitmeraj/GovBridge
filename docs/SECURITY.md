@@ -15,6 +15,14 @@ Persist intent, approval reference and unique operation key before dispatch. Ato
 
 Audit actor, task, timestamps, mode, decision reason, redacted references, transition and outcome. Restrict audit access and retention. Test concurrent duplicate requests, lost acknowledgements, reordered callbacks and crashes around dispatch. Require at most one external effect and an explainable final or pending state. See [evaluation](EVALUATION.md).
 
+## M6.9 verified controls
+
+Recovery acquires the same attempt lock as execution and returns ACTIVE when the executor owns it. The outcome transaction revalidates current revision, ownership and historical approval/action integrity. An approval that expires or is revoked after dispatch began still permits reconciliation, since this records uncertainty without authorizing a new effect. Recovery never calls a provider adapter. Repeated recovery preserves state and does not add another reconciliation audit event. A recovery-specific reason or event type remains deferred.
+
+## M6.10 local API boundary
+
+The persistence API requires a configured strong local bearer token and assigns a fixed server-side actor. Caller-supplied owner headers are ignored. Authentication precedes database access. Workflow ownership is checked for every persisted resource. Request bodies have a 256 KiB cap, and typed bodies reject extra fields. Validation and persistence failures return sanitized responses. The local token is a single-user development credential, not multi-user authentication or a deployment-ready identity system.
+
 ## M5 implemented planning controls
 
 - Strict request fields and bounded citizen input.
@@ -45,3 +53,46 @@ Rotate any exposed Gemini credential before further use.
 
 The Starlette TestClient dependency warning remains unresolved.
 A full security audit is required before deployment.
+
+## M6 implemented persistence security controls
+
+- Owner-scoped workflow and audit repository access.
+- Immutable workflow revisions and operation identities.
+- Expiring and revocable scoped consent.
+- Approval bound to actor, action hash and operation key.
+- Atomic approval consumption and operation claims.
+- Dispatch-time authorization and dependency revalidation.
+- Strict assisted adapter response validation.
+- No blind retry of uncertain adapter outcomes.
+- Explicit acknowledgement and local review evidence.
+- Transactional audit logging for successful mutations.
+- Separate denial logging after business rollback.
+- Explicit audit read-field allowlists and bounded pagination.
+- Database-enforced audit event identity and reference checks.
+- Append-only audit triggers and logical replacement protection.
+- Recursive SQLite triggers enabled on managed connections.
+- Migration rollback and upgrade compatibility tested.
+
+## M6.8 security verification - 25 December 2026
+
+Backend regression: 1251/1251 passed.
+
+Audit replacement protection: 22/22 tests passed.
+The original replacement vulnerability was reproduced
+in an isolated test database. Independent protection
+layers were verified.
+
+## Remaining security boundaries
+
+- API authentication and authenticated actor binding.
+- Restart recovery and interrupted dispatch reconciliation.
+- Request size limits, rate limiting and error redaction.
+- Durable consent integration for external AI inference.
+- Audit retention and migration checksum policy.
+- Historical audit authenticity and privileged tampering.
+- Sensitive-data encryption and deletion policy.
+- Revocation-specific replacement regression coverage.
+- Full pre-deployment security assessment.
+
+Earlier planning security limitations remain applicable
+unless explicitly superseded by these persistence controls.

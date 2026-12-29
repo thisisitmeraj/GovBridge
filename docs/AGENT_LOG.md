@@ -66,3 +66,40 @@ Coordinator /root extended C's policy and refund coverage after handoff. Changed
 - `npm.cmd --prefix frontend run build` passed strict TypeScript and Vite. Default ports were occupied. Used temporary loopback API 18082 and preview 15174. `node --test frontend/smoke.test.mjs` passed both proxy tests with GOVBRIDGE_TEST_PORT set. Existing servers were untouched.
 - Isolated headless Chrome at 375 px verified date validation, four assisted checks, report selection, reset, bus filtering, no horizontal overflow and failure handling. After R, the browser checks exact destinations and operations. An injected lookalike URL produced no link. No provider link was followed during this test. Temporary processes stopped.
 - Reused M1 installation evidence. No authenticated calls, sandbox transactions, submissions, commits or pushes. No token or cost counters available.
+
+## M6.9 - final verification
+
+Three native workers were launched in the same coordinator turn with disjoint test ownership. The collaboration status showed all three active concurrently before any result returned. Worker interpreters lacked pytest, so the coordinator reran every focused test in the project virtual environment. Exact trustworthy wall-clock timestamps were not exposed by the current runtime, so none are invented here.
+
+The coordinator corrected fixture registration and one test data-type assumption, then fixed the production recovery authorization gap in src/govbridge/persistence/recovery.py. The database context now tolerates an already-closed connection during cleanup, required by the restart regression.
+
+| Check | Result |
+|---|---|
+| M6.9 focused suite | 9/9 passed |
+| Pre-existing recovery subset | 45/45 passed |
+| Ruff lint and formatting | Passed across 158 files |
+| Full regression | 1327/1327 passed in 1540.05 seconds |
+| Full regression warning | One existing Starlette/httpx deprecation warning |
+| External effects | None |
+
+M6.9.4g, 4h, 5, 6 and 7 are verified. M6.9.8 documentation is updated. Stop at the owner acceptance gate before M6.10.
+
+## Narrow M6.9 acceptance audit
+
+An already DISPATCHING attempt may be reconciled after later approval expiry or revocation. Historical grant and consumption validity is checked at claimed_at inside the atomic outcome transaction. The transaction also checks current workflow revision and owner. No adapter is called and no execution evidence is created. The shared RECONCILIATION_REQUIRED audit event and ADAPTER_OUTCOME_UNKNOWN code remain in use; a recovery-specific reason is deferred.
+
+Focused recovery, restart, dispatch and executor tests: 23/23 passed. Ruff lint and format checks passed for the four touched Python files. The full regression was not repeated, as requested.
+
+## M6.10 worker execution, 26 December 2026 UTC
+
+Three native workers were launched before the coordinator integrated routes. The collaboration status showed all three running concurrently. Work had disjoint ownership.
+
+| Worker | Ownership | Reported interval | Focused result |
+|---|---|---|---|
+| /root/m610_auth | workflow_auth.py, test_workflow_auth.py | 07:41:51–07:42:27 | 5 passed; Ruff passed |
+| /root/m610_core | workflow_core_api.py, test_workflow_core_api.py | Exact interval not reported | 5 passed; Ruff passed |
+| /root/m610_execution | workflow_execution_api.py, test_workflow_execution_api.py | Started about 07:40; completed 07:46:32 | 6 passed; Ruff passed |
+
+The authentication worker was reused for independent read-only review from 07:44:27 to 07:45:03. It found no actor spoofing path and flagged missing successful execution coverage and an unbounded request body. End-to-end lifecycle coverage and a 256 KiB body limit were added. Coordinator-owned files are workflow_api_common.py, main.py, test_workflow_integration.py and canonical docs. Combined API tests passed 18/18. No external transactions occurred.
+
+Final M6.10 regression: 1346/1346 passed in 626.53 seconds. Ruff lint and format checks passed on the new API files. One existing Starlette/httpx deprecation warning remains. No provider transaction was performed. Stop before M7 for owner acceptance.

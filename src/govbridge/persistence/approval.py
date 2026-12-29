@@ -5,6 +5,7 @@ from govbridge.capabilities import capabilities
 from govbridge.planning.travel_policy import validate_travel_plan
 
 from . import consent
+from .audit_integration import record_event
 from .database import transaction
 from .repository import (
     WorkflowIntegrityError,
@@ -173,6 +174,16 @@ def grant_approval(
             ),
         )
 
+        record_event(
+            db,
+            workflow_id,
+            owner_id,
+            "APPROVAL_GRANTED",
+            revision=revision,
+            step_id=step_id,
+            approval_id=approval_id,
+        )
+
     return approval_id
 
 
@@ -235,6 +246,15 @@ def revoke_approval(
     with transaction(db):
         get_workflow(db, workflow_id, owner_id)
 
+        row = db.execute(
+            "SELECT revision, step_id FROM approvals "
+            "WHERE id = ? AND workflow_id = ? AND actor_id = ? "
+            "AND revoked_at IS NULL AND consumed_at IS NULL",
+            (approval_id, workflow_id, owner_id),
+        ).fetchone()
+        if row is None:
+            raise AuthorizationRequired("Approval cannot be revoked")
+
         result = db.execute(
             """
             UPDATE approvals
@@ -255,3 +275,13 @@ def revoke_approval(
 
         if result.rowcount != 1:
             raise AuthorizationRequired("Approval cannot be revoked")
+
+        record_event(
+            db,
+            workflow_id,
+            owner_id,
+            "APPROVAL_REVOKED",
+            revision=row["revision"],
+            step_id=row["step_id"],
+            approval_id=approval_id,
+        )

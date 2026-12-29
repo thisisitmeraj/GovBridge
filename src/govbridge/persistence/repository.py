@@ -7,6 +7,7 @@ from uuid import uuid4
 from govbridge.planning.graph import DependencyPlan
 from govbridge.planning.travel_policy import validate_travel_plan
 
+from .audit_integration import record_event
 from .database import transaction
 
 
@@ -100,6 +101,15 @@ def create_workflow(
                         dependency,
                     ),
                 )
+
+        record_event(
+            db,
+            workflow_id,
+            owner_id,
+            "WORKFLOW_CREATED",
+            revision=revision,
+            next_state="VALIDATED",
+        )
 
     return workflow_id
 
