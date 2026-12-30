@@ -50,3 +50,17 @@ M1 has no database schema, AI runtime, external provider calls or credential req
 Verification: 1251 backend tests passed, including 22 audit
 replacement tests. These are scoped engineering results,
 not proof of production security or external transaction safety.
+
+## M7 implementation decisions - 30 December 2026
+
+| Decision | Rationale and boundary |
+|---|---|
+| Retry local progress reads only | Avoid blind retries of consequential operations. |
+| Separate reconciliation outcomes | Payment success does not establish ticket issuance or refund success. |
+| Synthetic recovery catalogue | Preserve honest provider-access boundaries. |
+| Atomic immutable revisions | Prevent stale approvals and concurrent replacement races. |
+| Conservative historical evidence retention | Do not copy completion states without validated authorization and evidence. |
+| Proposal-only compensation | Never inherit authority from the original operation. |
+
+Automatic completion-state inheritance is deferred pending a dedicated evidence-reuse design.
+These decisions were accepted by the owner on 30 December 2026.

@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from .audit_integration import record_event
 from .database import transaction
 from .repository import canonical_json, get_workflow
-from .transitions import AuthorizationRequired
+from .transitions import AuthorizationRequired, require_current_revision
 
 MAX_CONSENT_SECONDS = 3600
 
@@ -65,13 +65,7 @@ def check_context(db, workflow_id, owner_id, revision):
     }:
         raise AuthorizationRequired("Workflow is inactive")
 
-    latest = db.execute(
-        "SELECT MAX(revision) FROM workflow_revisions WHERE workflow_id = ?",
-        (workflow_id,),
-    ).fetchone()[0]
-
-    if latest is None or latest != revision:
-        raise AuthorizationRequired("Revision is not current")
+    require_current_revision(db, workflow_id, revision)
 
 
 def grant_consent(

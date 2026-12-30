@@ -24,15 +24,26 @@ class DependencyIncomplete(InvalidTransition):
     pass
 
 
+def require_current_revision(db, workflow_id, revision):
+    latest = db.execute(
+        "SELECT MAX(revision) FROM workflow_revisions WHERE workflow_id = ?",
+        (workflow_id,),
+    ).fetchone()[0]
+    if type(revision) is not int or latest != revision:
+        raise AuthorizationRequired("Revision is not current")
+
+
 def transition_workflow(
     db: sqlite3.Connection,
     workflow_id: str,
     owner_id: str,
     expected: WorkflowState,
     target: WorkflowState,
+    revision: int = 1,
 ) -> None:
     with transaction(db):
         workflow = get_workflow(db, workflow_id, owner_id)
+        require_current_revision(db, workflow_id, revision)
         current = WorkflowState(workflow["state"])
 
         if current != expected:
@@ -47,34 +58,30 @@ def transition_workflow(
             raise AuthorizationRequired("Outcome verification is not enabled")
 
         if target == WorkflowState.REPLANNING:
-            raise InvalidTransition("Revision management is not enabled")
+            raise InvalidTransition("Use revision supersession to replan")
 
-        revision = db.execute(
-            "SELECT MAX(revision) FROM workflow_revisions WHERE workflow_id = ?",
-            (workflow_id,),
-        ).fetchone()[0]
+        _update_workflow_state(db, workflow_id, owner_id, revision, current, target)
 
-        if revision is None:
-            raise WorkflowNotFound("Workflow revision not found")
 
-        result = db.execute(
-            "UPDATE workflows SET state = ?, updated_at = ? "
-            "WHERE id = ? AND owner_id = ? AND state = ?",
-            (target, utc_now(), workflow_id, owner_id, expected),
-        )
+def _update_workflow_state(db, workflow_id, owner_id, revision, current, target):
+    result = db.execute(
+        "UPDATE workflows SET state = ?, updated_at = ? "
+        "WHERE id = ? AND owner_id = ? AND state = ?",
+        (target, utc_now(), workflow_id, owner_id, current),
+    )
 
-        if result.rowcount != 1:
-            raise StaleState("Workflow state has changed")
+    if result.rowcount != 1:
+        raise StaleState("Workflow state has changed")
 
-        record_event(
-            db,
-            workflow_id,
-            owner_id,
-            "WORKFLOW_TRANSITION",
-            revision=revision,
-            previous_state=current.value,
-            next_state=target.value,
-        )
+    record_event(
+        db,
+        workflow_id,
+        owner_id,
+        "WORKFLOW_TRANSITION",
+        revision=revision,
+        previous_state=current.value,
+        next_state=target.value,
+    )
 
 
 def transition_step(
@@ -88,6 +95,8 @@ def transition_step(
 ) -> None:
     with transaction(db):
         workflow = get_workflow(db, workflow_id, owner_id)
+
+        require_current_revision(db, workflow_id, revision)
 
         if workflow["state"] not in {
             WorkflowState.VALIDATED,

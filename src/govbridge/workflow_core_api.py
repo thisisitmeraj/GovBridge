@@ -37,7 +37,7 @@ WorkflowId = Annotated[
 ]
 GrantId = Annotated[str, Path(min_length=32, max_length=32, pattern=r"^[a-f0-9]{32}$")]
 StepId = Annotated[str, Path(min_length=1, max_length=64, pattern=r"^[a-z][a-z0-9_]*$")]
-Revision = Annotated[int, Query(ge=1, le=1000000, strict=True)]
+Revision = Annotated[int, Query(ge=1, le=1000000)]
 
 
 class StrictRequest(BaseModel):

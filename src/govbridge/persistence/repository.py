@@ -51,56 +51,13 @@ def create_workflow(
     revision = 1
     now = utc_now()
 
-    payload = canonical_json(plan.model_dump(mode="json"))
-    plan_hash = sha256(payload)
-
     with transaction(db):
         db.execute(
             "INSERT INTO workflows VALUES (?, ?, ?, ?, ?)",
             (workflow_id, owner_id, "VALIDATED", now, now),
         )
 
-        db.execute(
-            "INSERT INTO workflow_revisions VALUES (?, ?, ?, ?, ?)",
-            (workflow_id, revision, payload, plan_hash, now),
-        )
-
-        for step in plan.steps:
-            operation = (
-                canonical_json(step.operation.model_dump(mode="json"))
-                if step.operation is not None
-                else None
-            )
-
-            operation_key = sha256(f"{workflow_id}:{revision}:{step.id}:{plan_hash}")
-
-            db.execute(
-                "INSERT INTO workflow_steps VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                (
-                    workflow_id,
-                    revision,
-                    step.id,
-                    step.kind,
-                    "PENDING",
-                    operation,
-                    int(step.requires_approval),
-                    operation_key,
-                    now,
-                    now,
-                ),
-            )
-
-        for step in plan.steps:
-            for dependency in step.dependencies:
-                db.execute(
-                    "INSERT INTO step_dependencies VALUES (?, ?, ?, ?)",
-                    (
-                        workflow_id,
-                        revision,
-                        step.id,
-                        dependency,
-                    ),
-                )
+        _insert_revision(db, workflow_id, revision, plan, now)
 
         record_event(
             db,
@@ -112,6 +69,64 @@ def create_workflow(
         )
 
     return workflow_id
+
+
+def _insert_revision(
+    db: sqlite3.Connection,
+    workflow_id: str,
+    revision: int,
+    plan: DependencyPlan,
+    now: str,
+    *,
+    provider_state: str = "PENDING",
+) -> None:
+    if not db.in_transaction:
+        raise RuntimeError("Revision insertion requires an active transaction")
+
+    payload = canonical_json(plan.model_dump(mode="json"))
+    plan_hash = sha256(payload)
+
+    db.execute(
+        "INSERT INTO workflow_revisions VALUES (?, ?, ?, ?, ?)",
+        (workflow_id, revision, payload, plan_hash, now),
+    )
+
+    for step in plan.steps:
+        operation = (
+            canonical_json(step.operation.model_dump(mode="json"))
+            if step.operation is not None
+            else None
+        )
+
+        operation_key = sha256(f"{workflow_id}:{revision}:{step.id}:{plan_hash}")
+
+        db.execute(
+            "INSERT INTO workflow_steps VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (
+                workflow_id,
+                revision,
+                step.id,
+                step.kind,
+                provider_state if step.kind == "provider" else "PENDING",
+                operation,
+                int(step.requires_approval),
+                operation_key,
+                now,
+                now,
+            ),
+        )
+
+    for step in plan.steps:
+        for dependency in step.dependencies:
+            db.execute(
+                "INSERT INTO step_dependencies VALUES (?, ?, ?, ?)",
+                (
+                    workflow_id,
+                    revision,
+                    step.id,
+                    dependency,
+                ),
+            )
 
 
 def get_workflow(

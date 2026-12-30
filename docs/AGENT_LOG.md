@@ -103,3 +103,26 @@ Three native workers were launched before the coordinator integrated routes. The
 The authentication worker was reused for independent read-only review from 07:44:27 to 07:45:03. It found no actor spoofing path and flagged missing successful execution coverage and an unbounded request body. End-to-end lifecycle coverage and a 256 KiB body limit were added. Coordinator-owned files are workflow_api_common.py, main.py, test_workflow_integration.py and canonical docs. Combined API tests passed 18/18. No external transactions occurred.
 
 Final M6.10 regression: 1346/1346 passed in 626.53 seconds. Ruff lint and format checks passed on the new API files. One existing Starlette/httpx deprecation warning remains. No provider transaction was performed. Stop before M7 for owner acceptance.
+
+## M7 development and verification - 30 December 2026
+
+| Worker | Assignment |
+|---|---|
+| Policy7 | Recovery policy and reconciliation |
+| Journey7 | Alternative journey generation |
+| Revision7 | Durable workflow revisions |
+
+The coordinator reported observing all three workers running concurrently.
+Exact timing and token consumption are unavailable.
+
+Codex integrated the recovery API before reaching its usage limit.
+Independent review identified operator omission and completion snapshot risks.
+Both fixes and their regression tests were present in the recovered implementation.
+
+Manual continuation resolved remaining lint findings and completed verification.
+
+- Focused tests: 60/60 passed.
+- Full regression: 1406/1406 passed in 290.07 seconds.
+- Ruff lint and formatting: 174 files passed.
+- External transactions: none.
+- Owner acceptance obtained on 30 December 2026.

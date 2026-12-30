@@ -96,3 +96,9 @@ layers were verified.
 
 Earlier planning security limitations remain applicable
 unless explicitly superseded by these persistence controls.
+
+## M7 boundaries
+
+Synthetic routes and citizen observations cannot certify a booking, issuance, charge, cancellation or refund. An uncertain dispatch requires reconciliation, even if the citizen requests a replacement. Compensation proposals identify a new operation and its original operation key. Original consent and approval do not authorize compensation. The local API only proposes compensation. Actual cancellation requires separate citizen action through the authorized provider channel. Refund and rollback remain unavailable.
+
+Superseded revisions retain their audit trail, grant records, attempts and evidence. Fresh claims are limited to the current revision. Replacement refuses prior effects that could be repeated and leaves unverifiable partial workflows for human review. Provider-side idempotency and multi-user authentication remain unverified.

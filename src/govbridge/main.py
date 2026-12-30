@@ -11,11 +11,13 @@ from .adapters.contracts import OperationRequest, Provider
 from .adapters.registry import execute_operation
 from .capabilities import Capability
 from .planning_api import router as planning_router
+from .replanning_api import router as replanning_router
 from .simulation_api import router as simulation_router
 from .workflow_core_api import router as workflow_core_router
 from .workflow_execution_api import router as workflow_execution_router
 
 app = FastAPI(title="GovBridge", openapi_url=None)
+app.include_router(replanning_router)
 app.include_router(simulation_router)
 app.include_router(planning_router)
 app.include_router(workflow_core_router)

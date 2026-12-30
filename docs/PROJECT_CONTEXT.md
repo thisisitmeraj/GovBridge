@@ -193,4 +193,21 @@ No milestone may be marked accepted without owner approval.
 - API targeted tests: 18/18 passed.
 - Full backend regression: 1346/1346 passed in 626.53 seconds.
 - One existing Starlette/httpx deprecation warning remains.
-- M6.10 is verified and owner accepted. M7 has not started.
+- M6.10 is verified and owner accepted. M7 verification is complete.
+
+## M7 verification evidence - 30 December 2026
+
+- Focused recovery tests: 60/60 passed in 7.27 seconds.
+- Full backend regression: 1406/1406 passed in 290.07 seconds.
+- Ruff lint and formatting passed across 174 Python files.
+- Failure classification and bounded local read retries implemented.
+- Synthetic reconciliation and duplicate callback handling implemented.
+- Payment, issuance, cancellation, refund and rollback outcomes separated.
+- Time-aware multimodal recovery alternatives implemented.
+- Dependency-aware replanning and immutable revision supersession implemented.
+- Stale approvals, duplicate handoffs and concurrent replacement protected.
+- Completion snapshot consistency checked inside the revision transaction.
+- Compensation remains proposal-only.
+- Historical evidence retained; automatic completion-state inheritance deferred.
+- No external provider transactions performed.
+- M7 accepted by owner on 30 December 2026 with documented limitations.

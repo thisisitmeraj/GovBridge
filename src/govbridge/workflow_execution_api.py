@@ -14,9 +14,9 @@ from .persistence.claims import claim_operation
 from .persistence.executor import execute_claimed_operation
 from .persistence.finalization import finalize_workflow
 from .persistence.internal_validation import execute_validation
-from .persistence.progress import collect_progress
 from .persistence.recovery import recover_interrupted_dispatch
 from .persistence.scheduler import execute_batch
+from .recovery_policy import read_recovery_progress as collect_progress
 from .workflow_api_common import api_error, get_db
 from .workflow_auth import get_actor
 

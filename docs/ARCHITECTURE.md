@@ -101,3 +101,11 @@ Schema version 16 is verified.
 Local workflow completion does not prove external service
 completion. Durable execution is implemented internally;
 restart recovery and REST integration remain outstanding.
+
+## M7 recovery and replanning
+
+The policy layer classifies local observations as transient, permanent, unavailable, authorization-related, uncertain or requiring citizen action. Only the owner-scoped SQLite progress read retries BUSY/LOCKED (three attempts total). Dispatch, reconciliation and compensation have no retry loop. Reconciliation correlates provider, operation key, reference digest and event ID, retaining separate payment, issuance, cancellation and refund states. Conflicting or untrusted evidence yields UNKNOWN. Labelled fixtures are the only source of simulated resolutions.
+
+A reported disruption and position produce a proposal from the synthetic transport catalogue. Deterministic search applies time, mode, transfer, party size and budget constraints before ranking. The graph validator checks the full proposal, including the final citizen review. A citizen reviews a hash of the workflow, revision, revised graph, affected steps and complete alternative. Accepting the proposal creates a new immutable revision. Every provider action needs a fresh approval of its own action hash.
+
+Supersession enters REPLANNING, persists the validated graph and enters AWAITING_APPROVAL atomically. Claims, interrupted dispatches and unresolved outcomes block replacement. Previous approvals and execution evidence retain their original revision and meaning. An assisted handoff can establish only local preparation. The existing reconciliation audit event records uncertainty for both a failed adapter and interrupted dispatch. Decisions use the persisted attempt state, so the shared reason remains sufficient for execution safety. It does not distinguish the two causes in audit analysis.

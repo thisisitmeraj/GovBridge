@@ -164,3 +164,11 @@ are rejected.
 
 Neither endpoint performs external inference, provider
 requests, bookings, document retrieval or submissions.
+
+## M7 recovery endpoints
+
+All routes use the existing local bearer identity and workflow ownership checks.
+
+- POST /api/workflows/{id}/replans/preview takes revision, failed_step_id, canonical location and timezone-aware available_from. Optional inputs are remaining_budget_minor, alternative_index and provider_unavailable. The response includes the proposed graph, affected and preserved IDs, ranked synthetic itinerary, provenance, external_completion_verified=false and proposal_hash. No candidate gives 422.
+- POST /api/workflows/{id}/replans/accept takes the same fields plus reviewed_hash. It recomputes the proposal, checks the reviewed hash and supersedes the current revision. Use the returned revision for subsequent approval preview, grant, claim and execution.
+- POST /api/workflows/{id}/attempts/{attempt_id}/recovery-assessment takes revision, signal and optional compensation (cancel, refund or rollback). The response describes local state, failure category, unknown provider outcome and any separately authorized compensation proposal. A submitted signal is an observation, never provider proof.

@@ -18,3 +18,22 @@ Compare fragmented manual navigation, deterministic rules without an LLM, one pl
 - Run unit checks on validation, contract checks per adapter mode, integration checks across persistence and restart, then end-to-end scenarios and held-out planning evaluations.
 
 The future activity view should read real application events with run, task, parent, assigned agent, status, start/end, failures and outcomes. Test reconstruction after restart against recorded traces. Redact sensitive fields and enforce ownership. Repository worker history is separate.
+
+## M7 engineering evaluation - 30 December 2026
+
+| Measure | Observed result |
+|---|---|
+| Focused recovery regression | 60/60 passed |
+| Full backend regression | 1406/1406 passed |
+| Full regression duration | 290.07 seconds |
+| Lint and formatting | 174 files passed |
+| Duplicate callback handling | Synthetic tests passed |
+| Uncertain payment handling | Synthetic tests passed |
+| Missed transfer recovery | Synthetic tests passed |
+| Cross-mode alternative approval | API integration test passed |
+| Concurrent revision replacement | Regression test passed |
+| External transactions | None |
+
+These results establish scoped engineering correctness under tested conditions.
+They do not establish real provider recovery rates or production security.
+The four-arm comparative research evaluation remains scheduled for M9.

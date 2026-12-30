@@ -19,3 +19,12 @@ Status lives in [PROJECT_CONTEXT](PROJECT_CONTEXT.md). See [task dependencies](T
 | M10 Delivery | Reproduce deployment, backup and restore, demonstration and research report from documented instructions. Identify remaining assisted operations. |
 
 Do not delay the first usable path until every adapter exists. Pull only necessary pieces forward. Approval, authorization and durable reconciliation must precede any consequential operation regardless of milestone number.
+
+### M7 checkpoint mapping
+
+M7.1 defines contracts and state transitions in ARCHITECTURE.md. M7.2–4 classify failures, bound local read retries and reconcile evidence. M7.5–7 rank alternative journeys, rebuild affected graphs and persist reviewed revisions. M7.8 defines compensation proposals. M7.9 evaluates synthetic disruptions. M7.10 requires integrated regression and owner review. The original missed-transfer, partial-success, duplicate-callback, uncertain-payment and cross-mode approval criteria apply across these checkpoints.
+
+M7 verification completed on 30 December 2026.
+Focused regression: 60/60 passed.
+Full backend regression: 1406/1406 passed.
+Owner accepted M7 on 30 December 2026.

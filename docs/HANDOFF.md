@@ -2,90 +2,67 @@
 
 ## Current checkpoint
 
-Updated: 25 December 2026.
+Updated: 30 December 2026.
 
-M0-M5 accepted.
-M6.1-M6.7 implemented and verified.
-M6.8 implementation and security regression complete.
-M6.8 accepted on 25 December 2026.
-
-M6.9 and M6.10 accepted by the owner on 26 December 2026 with documented limitations. M6 is Done.
+M0-M6 accepted.
+M7 accepted on 30 December 2026 with documented limitations.
 
 ## Latest verification
 
-- Backend regression: 1251/1251 passed.
-- Duration: 682.45 seconds.
-- Ruff lint: passed.
-- Ruff formatting: 168 files passed.
+- M7 focused tests: 60/60 passed.
+- Full backend regression: 1406/1406 passed.
+- Regression duration: 290.07 seconds.
+- Ruff lint and formatting: 174 files passed.
 - SQLite schema version: 16.
-- Audit replacement tests: 22/22 passed.
-- M6.9 focused tests: 9/9 passed.
-- Full regression: 1327/1327 passed in 1540.05 seconds.
-- M6.10 API targeted tests: 18/18 passed.
-- M6.10 full backend regression: 1346/1346 passed in 626.53 seconds.
 - Frontend verification remains from M4.
-- Known Starlette TestClient deprecation warning remains.
-- Non-blocking CRLF warning remains.
+- Existing Starlette deprecation and CRLF warnings remain.
 
-## Implemented durable execution
+## Implemented capabilities
 
-- Versioned SQLite migrations.
-- Persistent workflow revisions and dependency graphs.
-- Workflow and step state machines.
-- Scoped consent and immutable action approvals.
-- Atomic claims and stable operation keys.
-- Dispatch-time authorization checks.
-- Assisted executor and bounded concurrent scheduling.
-- Persistent handoff evidence and acknowledgement.
-- Internal validation and citizen review.
-- Local workflow finalization and progress aggregation.
-- Transactional, redacted and owner-scoped audit logging.
-- Audit integrity and replacement protection.
-
-## Prior research evidence
-
-M5 planning evidence remains in PROJECT_CONTEXT.md.
-Custom Python orchestration remains the approved framework.
-See experiments/orchestration/RESULTS.md.
-
-Gemini structured inference and three-worker concurrency
-were previously verified using synthetic inputs.
+- Five government provider adapters.
+- Canonical interoperability and synthetic journey comparison.
+- Deterministic and AI-assisted planning.
+- Durable execution, scoped consent and immutable approvals.
+- Atomic claims, bounded scheduling and restart recovery.
+- Owner-scoped workflow APIs and redacted audit logging.
+- Recovery classification and bounded local read retries.
+- Synthetic reconciliation and multimodal alternatives.
+- Immutable workflow revisions and fresh approval enforcement.
+- Proposal-only compensation assessment.
 
 ## Outstanding limitations
 
-- All five government integrations remain assisted-only.
-- No authorized production or sandbox provider API access.
-- Automatic connected-route generation remains outstanding.
+- All five integrations remain assisted-only.
+- No authorized live or sandbox provider API access.
 - Local completion does not establish external completion.
-- Interrupted dispatch recovery is implemented and verified.
+- Recovery alternatives use a synthetic transport catalogue.
+- Automatic reuse of completed work across revisions is deferred.
+- Uncertain or potentially repeated effects require human review.
+- Compensation execution is not implemented.
+- Provider-side idempotency remains unverified.
+- Authentication remains single-user and development-oriented.
 - Planning activity and token accounting are not persisted.
-- Persistence ownership checks are not API authentication.
-- Privileged database tampering remains outside audit guarantees.
-- Historical audit authenticity is not independently established.
-- Audit retention and migration checksums remain outstanding.
-- Full security audit remains outstanding.
-- Development performed manually without parallel coding agents.
+- Recovery-specific audit reasons remain deferred.
+- Privileged database tampering, audit retention and migration checksums remain outside current guarantees.
+- Full security and research evaluation remain outstanding.
 
-## Next actions
+## Development evidence
 
-1. M7: Transaction recovery and replanning, after separate owner authorization.
-
-## M6.9 limitations and risks
-
-- Recovery proves local SQLite state safety, not provider-side idempotency.
-- Unknown external outcomes still require authoritative provider reconciliation or human review.
-- Persistence ownership checks are not API authentication.
-- Privileged database tampering, audit retention and migration checksums remain outside this checkpoint.
-- No provider API or sandbox access is authorized.
-- Recovery-specific audit reason/event remains deferred. Reconciliation currently uses the shared RECONCILIATION_REQUIRED event and ADAPTER_OUTCOME_UNKNOWN code.
+Three native workers reportedly executed concurrently during M7.
+Codex was interrupted by its usage limit.
+Final source review, lint corrections and regression verification were performed manually.
+Exact worker timing and token totals are unavailable.
 
 ## Repository status
 
-Latest verified implementation remains uncommitted.
+Published M6 baseline: 2cb4e61.
+M7 changes remain uncommitted.
+Preserve published history, including the incorrectly labelled 0dfa93d commit.
 
-Published checkpoint 0dfa93d has an unrelated Azure commit
-message but contains GovBridge persistence changes.
-Preserve published history; do not amend or force-push.
+## Next actions
 
-Do not commit, push or perform external transactions
-without explicit owner approval.
+1. M7 owner acceptance obtained.
+2. M7 publication authorized.
+3. Proceed to M8.1 product requirements and UX architecture.
+
+Do not commit, push or perform external transactions without explicit owner approval.
